@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>गीता की राह</title>
+<meta name="claude:search" content="A Hindi game for children and adults about the Bhagavad Gita. Face animated everyday situations, pick what to do, and learn from a shloka. Bright, large buttons, read-aloud.">
+<style>
+:root{color-scheme:light;--bg:#fff6e0;--card:#fff;--ink:#2b2350;--accent:#5b3fc4;--on:#fff;--sky:#bfe6ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17132e;--card:#252046;--ink:#f1eeff;--accent:#b7a4ff;--on:#17132e;--sky:#1d3a5c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17132e;--card:#252046;--ink:#f1eeff;--accent:#b7a4ff;--on:#17132e;--sky:#1d3a5c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.6 system-ui,sans-serif}
+main{max-width:32rem;margin:auto;padding:1rem}
+h1{color:var(--accent);margin:.2rem 0}
+button,a.b{display:block;box-sizing:border-box;width:100%;margin:.6rem 0;padding:.8rem;font:inherit;text-align:center;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--accent);border-radius:1rem;cursor:pointer}
+.go{background:var(--accent);color:var(--on)}
+.scene{display:flex;justify-content:space-around;align-items:end;height:8rem;background:var(--sky);border-radius:1rem;border-bottom:1rem solid #5a9c4a;font-size:4rem;overflow:hidden}
+.scene span:first-child{animation:walk 1s ease-out,bob 1.4s 1s ease-in-out infinite}
+.scene span:last-child{animation:bob 1.8s ease-in-out infinite}
+@keyframes walk{from{transform:translateX(-8rem)}}
+@keyframes bob{50%{transform:translateY(-.6rem)}}
+.box{background:var(--card);border-radius:1rem;padding:.2rem 1rem;margin:.8rem 0}
+@media(prefers-reduced-motion:reduce){.scene span{animation:none!important}}
+.world{position:relative;height:60vh;min-height:20rem;background:#8fcf72;border-radius:1rem;overflow:hidden;touch-action:none;color:#222}
+.world i{position:absolute;font-style:normal;font-size:2.5rem}
+.p{position:absolute;width:40px;height:66px;margin:-60px 0 0 -20px;text-align:center;font-size:14px}
+.p b{display:block;margin:auto;width:22px;height:22px;border-radius:50%;background:#e8b48a;border-top:8px solid #2b1b12;box-sizing:border-box}
+.p u{display:block;margin:auto;width:28px;height:28px;border-radius:12px 12px 4px 4px;background:var(--c)}
+.p s{display:inline-block;width:8px;height:16px;margin:0 2px;background:#333;vertical-align:top}
+.p em{position:absolute;top:-24px;left:8px;font-style:normal;font-size:20px;animation:bob 1s infinite}
+.walk s{animation:step .3s infinite alternate}.walk s+s{animation-delay:-.3s}
+@keyframes step{from{height:16px}to{height:9px}}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}.pad button{touch-action:none;user-select:none}
+@media(prefers-reduced-motion:reduce){.p em,.walk s{animation:none}}
+</style>
+</head>
+<body><main id="m"></main>
+<script>
+/* scene, dilemma, voices, choices [text, good, hard], twist, shloka, number, reflection */
+const G={
+kid:[
+['🧒🤫','आपके सबसे अच्छे दोस्त ने गलती से कक्षा की खिड़की तोड़ी। शक किसी और बच्चे पर है।',['दोस्ती: "दोस्त को कैसे फँसाऊँ?"','न्याय: "बेकसूर को डाँट क्यों पड़े?"'],[['दोस्त को खुद सच बताने के लिए मनाऊँ','दोस्त को सुधरने का मौका मिलता है','देर हुई तो दूसरे बच्चे को सज़ा मिल सकती है'],['टीचर को तुरंत बता दूँ','बेकसूर बच्चा बच जाता है','दोस्त कुछ समय नाराज़ हो सकता है'],['चुप रहूँ','अभी दोस्ती में झगड़ा नहीं होता','बेकसूर को दुख होगा और आपका मन भी भारी रह सकता है']],'दोस्त कहता है, "घर पर पता चला तो बहुत मार पड़ेगी।"','अनुद्वेगकरं वाक्यं सत्यं प्रियहितं च यत्।','17.15','सच को नरमी से कैसे कहा जा सकता है?'],
+['🧒⚽','टीम में एक जगह बची है। आपका दोस्त कमज़ोर खेलता है, एक नया बच्चा बहुत अच्छा।',['अपनापन: "दोस्त का दिल टूटेगा"','ज़िम्मेदारी: "टीम का भी सोचो"'],[['दोस्त को चुनूँ','दोस्त का हौसला बढ़ता है','टीम को लग सकता है कि पक्षपात हुआ'],['नए बच्चे को चुनूँ','नए बच्चे को अपनापन और टीम को ताकत','दोस्त अकेला महसूस कर सकता है'],['बारी-बारी से खिलाने का सुझाव दूँ','दोनों को मौका मिलता है','दोनों में से कोई पूरी तरह खुश न भी हो']],'आपका दोस्त रोज़ अकेले अभ्यास कर रहा है।','योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय।','2.48','क्या अच्छा लगना और सही होना हमेशा एक होता है?']],
+big:[
+['🧑‍💼🏥','माँ की तबीयत ठीक नहीं है और आज ही दफ़्तर में बहुत ज़रूरी काम है।',['कर्तव्य: "टीम तुम पर निर्भर है"','स्नेह: "माँ को तुम्हारी ज़रूरत है"','भय: "नौकरी पर असर पड़ा तो?"'],[['माँ के पास रहूँ','माँ को सहारा और आपको सुकून','काम रुक सकता है, टीम पर बोझ आ सकता है'],['दफ़्तर जाऊँ, देखभाल का इंतज़ाम करके','ज़िम्मेदारी निभती है','माँ अकेलापन महसूस कर सकती हैं'],['टीम से बात करके काम बाँटूँ','दोनों के लिए रास्ता निकल सकता है','मदद माँगनी पड़ेगी, और शायद न मिले']],'माँ कहती हैं, "मेरी चिंता मत करो, जाओ।"','कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।','2.47','आपका निर्णय कर्तव्य से आ रहा है या डर से?'],
+['👨‍👩‍👧💰','भाई ने फिर पैसे उधार माँगे हैं। पिछली बार के अभी लौटाए नहीं।',['करुणा: "अपना ही तो है"','क्रोध: "हर बार तुम ही क्यों?"','विवेक: "मदद और आदत में फ़र्क है"'],[['फिर दे दूँ','भाई को तुरंत राहत','आपके घर पर दबाव और आदत बन सकती है'],['साफ़ मना करूँ','अपनी सीमा स्पष्ट होती है','रिश्ते में दूरी आ सकती है'],['पैसे की जगह दूसरी मदद दूँ','साथ भी रहता है और सीमा भी','भाई इसे अविश्वास समझ सकता है']],'पता चलता है कि पैसा उसके बच्चे की फ़ीस के लिए चाहिए।','अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च।','12.13','मदद करते समय आप बदले में क्या चाहते हैं?'],
+['🧓🗣️','परिवार के बीच किसी बड़े ने आपकी बात को मज़ाक बना दिया।',['अहंकार: "अभी जवाब दो"','धैर्य: "रुको, सोचो"'],[['तुरंत जवाब दूँ','आपकी बात दबती नहीं','कड़वे शब्द निकल सकते हैं'],['बाद में अकेले में बात करूँ','सम्मान के साथ बात कहने का मौका','तब तक मन में बात चुभ सकती है'],['जाने दूँ','माहौल शांत रहता है','ऐसा दोबारा हो सकता है']],'आपके बच्चे यह सब देख रहे हैं।','क्रोधाद्भवति सम्मोहः सम्मोहात्स्मृतिविभ्रमः।','2.63','चुप रहना कब शांति है और कब डर?']]};
+const m=document.getElementById('m');
+let age,q,i,pick;
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function btn(t,f,c){const b=document.createElement('button');b.textContent=t;b.className=c||'';b.onclick=f;m.append(b)}
+function home(){
+ m.innerHTML='<h1>गीता की राह</h1><p>कोई उत्तर गलत नहीं। सोचिए, चुनिए और समझिए।</p><div class="scene"><span>🚶</span><span>🪷</span></div>';
+ [['kid','बच्चों के लिए'],['big','बड़ों के लिए']].forEach(([k,n])=>btn(n,()=>start(k,G[k])));
+}
+const SPOT=[[18,28],[80,26],[20,80],[78,78]],COL=['#e0524d','#3b7dd8','#9b4fc4','#e08a1e'];
+let pos,target,keys={},done,raf,H,near;
+function start(a,list){age=a;q=[...list];done=[];pos={x:50,y:55};village()}
+const person=(x,y,c,x2='')=>`<div class="p" style="left:${x}%;top:${y}%;--c:${c}">${x2}<b></b><u></u><s></s><s></s></div>`;
+function village(){
+ cancelAnimationFrame(raf);target=null;keys={};
+ if(done.length==q.length)return end();
+ m.innerHTML=`<p>❗ वाले व्यक्ति के पास जाइए (${done.length}/${q.length})</p><div class="world"><i style="left:44%;top:4%">🛕</i><i style="left:4%;top:48%">🌳</i><i style="left:86%;top:50%">🌳</i><i style="left:46%;top:84%">🏡</i>${q.map((s,n)=>person(...SPOT[n],COL[n],`<em>${done.includes(n)?'✅':'❗'}</em>`)).join('')}${person(pos.x,pos.y,'#f4c20d')}</div><div class="pad"></div>`;
+ const w=m.querySelector('.world');H=w.lastElementChild;
+ w.onpointerdown=e=>{const r=w.getBoundingClientRect();target={x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100}};
+ [['ArrowLeft','◀'],['ArrowUp','▲'],['ArrowDown','▼'],['ArrowRight','▶']].forEach(([k,t])=>{const d=document.createElement('button');d.textContent=t;d.setAttribute('aria-label',k);
+  d.onpointerdown=()=>{keys[k]=1;target=null};d.onpointerup=d.onpointerleave=d.onpointercancel=()=>keys[k]=0;m.querySelector('.pad').append(d)});
+ raf=requestAnimationFrame(move);
+}
+function move(){
+ let dx=(keys.ArrowRight||0)-(keys.ArrowLeft||0),dy=(keys.ArrowDown||0)-(keys.ArrowUp||0);
+ if(target&&!dx&&!dy){const x=target.x-pos.x,y=target.y-pos.y,l=Math.hypot(x,y);if(l<1)target=null;else{dx=x/l;dy=y/l}}
+ pos.x=Math.max(5,Math.min(95,pos.x+dx*.7));pos.y=Math.max(14,Math.min(96,pos.y+dy*.7));
+ H.style.left=pos.x+'%';H.style.top=pos.y+'%';H.classList.toggle('walk',!!(dx||dy));
+ const n=SPOT.findIndex((p,n)=>n<q.length&&!done.includes(n)&&Math.hypot(p[0]-pos.x,p[1]-pos.y)<9);
+ if(n>=0){i=n;return ask()}
+ raf=requestAnimationFrame(move);
+}
+addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')&&m.querySelector('.world')){e.preventDefault();keys[e.key]=1;target=null}});
+addEventListener('keyup',e=>keys[e.key]=0);
+const scene=s=>`<div class="scene">${[...new Intl.Segmenter().segment(s)].map(x=>`<span>${x.segment}</span>`).join('')}</div>`;
+function screen(h){m.innerHTML=h;scrollTo(0,0)}
+function ask(){
+ const c=q[i];pick=null;
+ screen(`${scene(c[0])}<p>${c[1]}</p><p><b>मन की आवाज़ें सुनिए (दबाइए)</b></p>`);
+ c[2].forEach(v=>{const n=v.split(':')[0];btn(n,function(){this.textContent=v;say(v)});m.lastChild.onclick=e=>{e.target.textContent=v;say(v)}});
+ btn('🔊 स्थिति सुनिए',()=>say(c[1]));
+ m.insertAdjacentHTML('beforeend','<p><b>आप क्या करेंगे?</b></p>');
+ c[3].forEach(o=>btn(o[0],()=>{pick=o;why()},'go'));
+}
+function why(){
+ screen(`<p>आपने चुना: <b>${pick[0]}</b></p><p><b>मन में सबसे बड़ा कारण क्या था?</b></p>`);
+ ['कर्तव्य','प्रेम','डर','लोग क्या कहेंगे','शांति'].forEach(r=>btn(r,()=>twist(r)));
+}
+function twist(r){
+ const c=q[i];
+ screen(`${scene('😮❓')}<h1>नया मोड़</h1><p>${c[4]}</p><p><b>अब आप क्या करेंगे?</b></p>`);
+ btn('वही रखूँगा: '+pick[0],()=>result(r),'go');
+ c[3].filter(o=>o!=pick).forEach(o=>btn('बदलूँगा: '+o[0],()=>{pick=o;result(r)}));
+}
+function result(r){
+ const c=q[i];
+ screen(`<p>आपका रास्ता: <b>${pick[0]}</b><br>आपका कारण: ${r}</p><div class="box"><p>🌱 <b>अच्छा असर हो सकता है:</b> ${pick[1]}</p><p>🌧️ <b>कठिनाई आ सकती है:</b> ${pick[2]}</p></div><div class="box"><p lang="sa"><b>${c[5]}</b><br><small>गीता ${c[6]} (पहली पंक्ति)</small></p><p>सोचिए: ${c[7]}</p></div><textarea aria-label="डायरी" placeholder="अपने मन की बात लिखिए (सेव नहीं होगी)" rows="3" style="box-sizing:border-box;width:100%;font:inherit"></textarea>`);
+ const a=document.createElement('a');a.className='b';a.target='_blank';a.rel='noopener';a.textContent='WhatsApp पर चर्चा करें';
+ a.href='https://wa.me/?text='+encodeURIComponent(c[1]+'\nआप क्या करेंगे, और क्यों?');m.append(a);
+ btn('गाँव में लौटें',()=>{done.push(i);village()},'go');
+}
+function end(){
+ screen(`${scene('🎉🪷')}<h1>यात्रा पूरी हुई</h1><p>आज कौन सा निर्णय सबसे कठिन लगा? किसी के साथ बात कीजिए।</p>`);
+ btn('शुरू में जाएँ',home,'go');
+}
+home();
+</script>
+</body>
+</html>
