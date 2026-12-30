@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>गीता की राह</title>
+<title>गीता की राह | Path of the Gita</title>
 <meta name="claude:search" content="A Hindi game for children and adults about the Bhagavad Gita. Face animated everyday situations, pick what to do, and learn from a shloka. Bright, large buttons, read-aloud.">
 <style>
 :root{color-scheme:light;--bg:#fff6e0;--card:#fff;--ink:#2b2350;--accent:#5b3fc4;--on:#fff;--sky:#bfe6ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -72,10 +72,30 @@ main.home-screen{width:min(100%,68rem);max-width:68rem;padding:clamp(1rem,3vw,2.
 .home-screen .hero-art{position:relative;justify-self:stretch;align-self:stretch;min-height:17rem;perspective:900px;transform-style:preserve-3d}
 .home-screen .hero-glow{position:absolute;width:70%;aspect-ratio:1;left:15%;top:5%;border-radius:50%;background:radial-gradient(circle,#ffe9b5a8 0%,#e7a5ed3d 38%,transparent 70%);filter:blur(8px)}
 .home-screen .hero-moon{position:absolute;width:5.5rem;height:5.5rem;right:12%;top:5%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6d9,#e6b6ff 65%,#9865d6);box-shadow:0 0 45px #e7b7ff99}
-.home-screen .hero-temple{position:absolute;bottom:25%;height:27%;width:30%;opacity:.62;background:linear-gradient(90deg,#241c46,#59427d,#241c46);filter:drop-shadow(0 8px 10px #09071988)}
-.home-screen .hero-temple:before{content:"";position:absolute;left:12%;right:12%;top:-30%;height:35%;background:#b99acb;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.home-screen .hero-temple:after{content:"";position:absolute;left:42%;top:28%;width:16%;height:72%;background:#17132e;border-radius:50% 50% 0 0}
-.home-screen .temple-one{left:1%;transform:scale(.8)}.home-screen .temple-two{right:0;transform:scale(.65);bottom:29%}
+.home-screen .temple-scene{position:absolute;z-index:1;inset:10% 0 8%;perspective:850px;pointer-events:none}
+.home-screen .hero-temple{position:absolute;bottom:22%;width:27%;height:38%;transform-style:preserve-3d;filter:drop-shadow(0 13px 13px #08051888)}
+.home-screen .temple-main{left:36%;bottom:19%;width:38%;height:56%;z-index:3;transform:rotateY(-13deg) translateZ(18px)}
+.home-screen .temple-one{left:1%;transform:scale(.82) rotateY(13deg);opacity:.72}
+.home-screen .temple-two{right:-1%;bottom:26%;transform:scale(.72) rotateY(-16deg);opacity:.7}
+.home-screen .hero-temple span{position:absolute;display:block}
+.home-screen .hero-temple .temple-body{left:12%;right:12%;bottom:15%;height:48%;border:1px solid #f6d69a55;border-radius:7px 7px 2px 2px;background:linear-gradient(90deg,#49305f 0%,#a77b9e 20%,#e0b98c 48%,#81547e 76%,#38254f 100%);box-shadow:inset 7px 0 9px #fff2,inset -8px 0 12px #120d2d88}
+.home-screen .hero-temple .temple-body:before{content:"";position:absolute;inset:9% 9%;border:1px solid #f8d99b88;border-radius:4px;background:repeating-linear-gradient(90deg,transparent 0 17%,#f6d69a44 18% 19%,transparent 20% 33%)}
+.home-screen .hero-temple .temple-spire{left:30%;bottom:61%;width:40%;height:36%;background:linear-gradient(90deg,#69416f,#f1c58d 48%,#75456d);clip-path:polygon(50% 0,57% 12%,62% 28%,70% 42%,78% 56%,86% 72%,100% 100%,0 100%,14% 72%,22% 56%,30% 42%,38% 28%,43% 12%);filter:drop-shadow(0 3px 2px #140b2b)}
+.home-screen .hero-temple .temple-spire:after{content:"";position:absolute;left:42%;right:42%;top:15%;bottom:8%;background:repeating-linear-gradient(180deg,#f8d9a4 0 3px,transparent 4px 10px)}
+.home-screen .hero-temple .temple-roof{left:4%;right:4%;height:10%;bottom:58%;border-radius:50% 50% 5px 5px;background:linear-gradient(180deg,#ffe2a9,#b77969 55%,#633c69);clip-path:polygon(0 100%,12% 32%,25% 0,75% 0,88% 32%,100% 100%)}
+.home-screen .hero-temple .roof-upper{left:24%;right:24%;bottom:91%;height:7%}
+.home-screen .hero-temple .roof-lower{left:5%;right:5%;bottom:59%;height:9%}
+.home-screen .hero-temple .temple-finial{left:48%;bottom:96%;width:4%;height:13%;background:linear-gradient(90deg,#a76b38,#ffe4a2,#a76b38);border-radius:50% 50% 15% 15%}
+.home-screen .hero-temple .temple-finial:after{content:"";position:absolute;width:230%;aspect-ratio:1;left:-65%;top:-32%;border-radius:50%;background:#f6d99a;box-shadow:0 0 13px #ffe3a6}
+.home-screen .hero-temple .temple-pillars{left:18%;right:18%;bottom:15%;height:43%;background:repeating-linear-gradient(90deg,#f0c997 0 5%,#7b4b72 6% 10%,#e5b889 11% 15%);opacity:.9}
+.home-screen .hero-temple .temple-door{z-index:2;left:39%;bottom:15%;width:22%;height:33%;border:2px solid #f4d29b;border-bottom:0;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 50% 10%,#5d3869,#17112f 75%);box-shadow:0 0 13px #f5cf8a33}
+.home-screen .hero-temple .temple-steps{left:5%;right:5%;bottom:7%;height:9%;background:linear-gradient(180deg,#e7bf8d,#815a70 55%,#342445);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+.home-screen .temple-back .temple-pillars{display:none}
+.home-screen .temple-back .temple-body{bottom:12%;height:42%}
+.home-screen .temple-back .temple-spire{bottom:54%;height:38%}
+.home-screen .temple-back .temple-roof{bottom:52%}
+.home-screen .temple-back .temple-door{bottom:12%;height:31%}
+.home-screen .temple-back .temple-steps{bottom:4%}
 .home-screen .hero-water{position:absolute;bottom:8%;left:-5%;right:-5%;height:22%;border-radius:50%;background:repeating-linear-gradient(174deg,#a77acb22 0 2px,transparent 3px 13px),linear-gradient(180deg,#6d579d,#29234e);transform:rotate(-3deg);box-shadow:0 -8px 24px #b18ee833}
 .home-screen .hero-platform{position:absolute;z-index:1;bottom:10%;left:28%;width:48%;height:12%;border-radius:50%;background:linear-gradient(180deg,#f6d18b,#9b613c 50%,#382447 100%);box-shadow:0 14px 22px #09071999;transform:rotateX(62deg)}
 .home-screen .hero-krishna{position:absolute;z-index:3;left:24%;right:22%;top:1%;bottom:9%;filter:drop-shadow(0 18px 18px #09071999);transform:translateZ(45px)}
@@ -118,6 +138,10 @@ main.home-screen{width:min(100%,68rem);max-width:68rem;padding:clamp(1rem,3vw,2.
  .home-screen .hero-note{margin-top:.55rem;font-size:.62rem}
  .home-screen .hero-art{width:100%;height:clamp(12rem,48vw,17rem);min-height:12rem;margin-top:-.25rem}
  .home-screen .hero-moon{width:3.8rem;height:3.8rem;right:12%;top:4%}
+ .home-screen .temple-scene{inset:8% -2% 7%}
+ .home-screen .temple-main{left:34%;width:40%;height:53%;bottom:18%}
+ .home-screen .temple-one{left:-3%;width:30%;height:37%}
+ .home-screen .temple-two{right:-4%;width:29%;height:36%}
  .home-screen .hero-krishna{left:26%;right:26%;top:0;bottom:8%}
  .home-screen .hero-platform{left:26%;width:48%;bottom:10%}
  .home-screen .hero-peacock{font-size:1.5rem;right:8%;top:35%}
@@ -135,6 +159,17 @@ main.home-screen{width:min(100%,68rem);max-width:68rem;padding:clamp(1rem,3vw,2.
 }
 @media(max-width:360px){.home-screen .explore-grid{grid-template-columns:1fr}.home-screen .hero-art{height:11.5rem;min-height:11.5rem}}
 @media(prefers-reduced-motion:reduce){.home-screen .hero-lotus,.home-screen .hero-star{animation:none!important}.home-screen .choice-card{transition:none}}
+
+
+/* Optional Mor Pankh mini-game prompt */
+.home-screen .pankh-overlay{position:fixed;z-index:1000;inset:0;display:grid;place-items:center;padding:1rem;background:#090719c9;backdrop-filter:blur(9px)}
+.home-screen .pankh-dialog{width:min(100%,27rem);padding:1.45rem;border:1px solid #c7a5ed;border-radius:1.5rem;background:linear-gradient(145deg,#352957,#1c1837);color:#f8f2ff;box-shadow:0 25px 70px #0009;text-align:center}
+.home-screen .pankh-dialog .pankh-icon{font-size:3rem;filter:drop-shadow(0 5px 12px #42a5b588)}
+.home-screen .pankh-dialog h2{margin:.35rem 0;color:#f6d99a;font-family:Georgia,"Noto Serif Devanagari",serif;font-size:1.45rem}
+.home-screen .pankh-dialog p{margin:.35rem 0 1rem;color:#ddd3f4;font-size:.92rem;line-height:1.55}
+.home-screen .pankh-dialog button{margin:.55rem 0 0;padding:.8rem 1rem;border-radius:.9rem;font-size:.95rem}
+.home-screen .pankh-dialog .pankh-yes{background:linear-gradient(120deg,#f7d99b,#d9a95e);border-color:#f8dfa9;color:#332144}
+.home-screen .pankh-dialog .pankh-no{background:#ffffff0c;border:1px solid #a995d1;color:#f8f2ff}
 
 </style>
 </head>
@@ -166,8 +201,24 @@ big:[
 ['6.26','यतो यतो निश्चरति मनश्चञ्चलमस्थिरम्।','सोने से पहले फ़ोन पर दफ़्तर का संदेश आता है।|तुरंत जवाब दूँ|चिंता घटेगी|आराम गया|सुबह देखूँ|चैन की नींद|कोई नाराज़ हो सकता है|संदेश आपके अधिकारी का है।|मन को कौन चला रहा है?','A work message arrives at bedtime.|Reply now|Less worry|Rest is lost|Check in the morning|Sound sleep|Someone may be annoyed|It is from your boss.|Who is steering your mind?']]};
 const m=document.getElementById('m');
 let lang='hi';try{lang=localStorage.lang||'hi'}catch(e){}
+document.documentElement.lang=lang;
 const L=(h,e)=>lang=='en'?e:h;
 const EN={"गीता की राह": "Path of the Gita", "कोई उत्तर गलत नहीं। सोचिए, चुनिए और समझिए।": "No answer is wrong. Think, choose, learn.", "बच्चों के लिए": "For children", "बड़ों के लिए": "For adults", "दीया नाव प्रवाहित करें": "Float the diya boat", "दीया नाव": "Diya boat", "गोवर्धन लीला देखें": "Watch Govardhan leela", "पूरी स्क्रीन": "Full screen", "वापस": "Back", "मित्र": "Friends", "पीछे से": "From behind", "आँखों से": "My eyes", "ऊपर से": "From above", "संगीत बंद करें": "Music off", "संगीत चलाएँ": "Music on", "कृष्ण की बांसुरी": "Krishna’s flute", "से बात करें": ": talk", "श्री कृष्ण": "Shri Krishna", "बलराम जी": "Balram ji", "यशोदा मैया": "Yashoda Maiya", "खेलने वाला सखा": "Playmate", "सखा": "Friend", "सुदामा": "Sudama", "श्रीदामा": "Shridama", "सुबल": "Subal", "मधुमंगल": "Madhumangal", "अर्जुन": "Arjun", "उद्धव": "Uddhav", "द्रौपदी": "Draupadi", "आप": "You", "आओ, गेंद खेलें!": "Come, let’s play ball!", "आओ सखा! क्या पूछना है?": "Come, friend! What will you ask?", "राधे राधे! आओ।": "Radhe Radhe! Come.", "गेंद आपके पास आए तो पकड़ो दबाइए!": "Tap catch when the ball reaches you!", "पकड़ो!": "Catch!", "पकड़ ली! 🎉 कुल: ": "Caught! 🎉 Total: ", "थोड़ा रुको, फिर कोशिश करो। कुल: ": "Wait, try again. Total: ", "बांसुरी सुनें / रोकें": "Play / stop flute", "बात पूरी हुई": "Done", "सुनिए": "Listen", "आगे खोजो": "Keep searching", "सब मिल गए! नए पंख छिपाओ": "All found! Hide new ones", "मन अशांत क्यों रहता है?": "Why is my mind restless?", "मन चंचल है, पर अभ्यास और वैराग्य से सँभल जाता है। (6.35 का भाव)": "The mind is restless, but practice and detachment steady it. (from 6.35)", "मेहनत का फल न मिले तो?": "What if effort brings no reward?", "कर्म तुम्हारा है, फल पर पकड़ छोड़ दो और प्रयास करते रहो। (2.47 का भाव)": "Act, let go of the result, and keep trying. (from 2.47)", "मैं आपको क्या अर्पित करूँ?": "What can I offer you?", "प्रेम से दिया पत्ता, फूल, फल या जल भी मुझे प्रिय है। (9.26 का भाव)": "A leaf, flower, fruit or water given with love is dear to me. (from 9.26)", "बल का सही उपयोग क्या है?": "How should strength be used?", "बल वही अच्छा जो दूसरों की रक्षा करे।": "Good strength protects others.", "मैया, क्या कर रही हो?": "Maiya, what are you doing?", "छींके से माखन उतार रही हूँ। लल्ला के आने से पहले!": "Taking down the butter before my little one arrives!", "ये खेल के लिए लिखे संवाद हैं, शास्त्र के शब्द नहीं।": "These lines are written for the game, not from scripture.", "सुख-दुख आते-जाते हैं, उन्हें धैर्य से सहो।": "Joy and pain come and go; bear them patiently.", "आत्मा को न शस्त्र काट सकते हैं, न आग जला सकती है।": "Weapons cannot cut the soul, nor fire burn it.", "तुम्हारा अधिकार कर्म पर है, फल पर नहीं।": "Your right is to action, not its fruit.", "आसक्ति छोड़कर, मन को स्थिर रखकर कर्म करो।": "Act steadily, without attachment.", "क्रोध से भ्रम होता है और भ्रम से स्मृति बिगड़ती है।": "Anger breeds confusion, which clouds memory.", "बड़े जैसा आचरण करते हैं, लोग वैसा ही करते हैं।": "People follow what leaders do.", "जब-जब धर्म की हानि होती है, मैं प्रकट होता हूँ।": "Whenever dharma declines, I appear.", "सज्जनों की रक्षा और दुष्कर्म के अंत के लिए।": "To protect the good and end wrongdoing.", "अपने को स्वयं ऊपर उठाओ, गिराओ नहीं।": "Lift yourself; do not pull yourself down.", "जो एकाग्र होकर मेरा चिंतन करते हैं, उनका ध्यान मैं रखता हूँ।": "I care for those who think of me with devotion.", "प्रेम से दिया पत्ता, फूल, फल या जल मुझे स्वीकार है।": "I accept a leaf, flower, fruit or water offered with love.", "किसी से द्वेष न करो, मित्रता और करुणा रखो।": "Hate no one; be friendly and kind.", "ऐसी वाणी बोलो जो सच्ची, प्रिय, हितकारी हो और चोट न दे।": "Speak what is true, kind, helpful and not hurtful.", "सब आश्रय छोड़कर मेरी शरण में आओ।": "Leave all other refuge and come to me.", "अचानक तेज़ बारिश होने लगी…": "A heavy rain suddenly begins…", "कान्हा ने गोवर्धन उठाया, सब सुरक्षित हैं।": "Kanha has lifted Govardhan; all are safe.", "आगे बढ़ें": "Continue", "आज मन पर जो बोझ है, लिखिए और श्री कृष्ण को सौंप दीजिए। यह कहीं सेव नहीं होता।": "Write what weighs on you and hand it to Shri Krishna. It is not saved.", "नाव प्रवाहित करें": "Float the boat", "आपकी नाव कान्हा की ओर जा रही है…": "Your boat is going to Kanha…", "अर्पित हुआ।": "Offered.", "मन बहुत भारी हो तो किसी अपने से भी बात कीजिए।": "If your heart feels very heavy, also talk to someone close.", "कमल": "lotus"};
+Object.assign(EN,{
+ "अपनी राह चुनें":"Choose your path",
+ "और अनुभव करें":"Explore more",
+ "जीवन से जुड़ी गीता की सीख":"Gita wisdom for everyday life",
+ "प्रश्नों से ज्ञान तक की यात्रा":"A journey from questions to wisdom",
+ "खेलते-खेलते सीखें":"Learn through play",
+ "जीवन पर विचार करें":"Reflect on life",
+ "मोर पंख खोजने का खेल?":"Would you like to play the peacock-feather game?",
+ "गाँव में छिपे हुए मोर पंख खोजें और हर पंख के साथ गीता का एक श्लोक जानें। क्या आप यह छोटा खेल भी खेलना चाहेंगे?":"Find hidden peacock feathers around the village and discover a Gita verse with each one. Would you like to play this mini-game too?",
+ "हाँ, मोर पंख खोजना है":"Yes, let me find feathers",
+ "नहीं, सीधे गीता की यात्रा शुरू करें":"No, start the Gita journey",
+ "गोवर्धन लीला":"Govardhan Leela",
+ "Switch to Hindi":"Switch to Hindi",
+ "पूरी स्क्रीन":"Full screen"
+});
 const KEYS=Object.keys(EN).sort((a,b)=>b.length-a.length);
 function tr(t){if(lang!='en')return t;for(const k of KEYS)if(t.includes(k))t=t.split(k).join(EN[k]);return t}
 function walk(n){if(n.nodeType==3){const v=tr(n.data);if(v!==n.data)n.data=v}else n.childNodes&&n.childNodes.forEach(walk)}
@@ -184,16 +235,25 @@ function home(){
  m.innerHTML=`
   <header class="home-header">
    <div class="hero-copy">
-    <span class="eyebrow">🪷 जीवन से जुड़ी गीता की सीख</span>
-    <h1>गीता की राह</h1>
-    <p>कोई उत्तर गलत नहीं। सोचिए, चुनिए और समझिए।</p>
-    <span class="hero-note">A journey from questions to wisdom</span>
+    <span class="eyebrow">${L("🪷 जीवन से जुड़ी गीता की सीख","🪷 Gita wisdom for everyday life")}</span>
+    <h1>${L("गीता की राह","Path of the Gita")}</h1>
+    <p>${L("कोई उत्तर गलत नहीं। सोचिए, चुनिए और समझिए।","No answer is wrong. Think, choose, learn.")}</p>
+    <span class="hero-note">${L("प्रश्नों से ज्ञान तक की यात्रा","A journey from questions to wisdom")}</span>
    </div>
    <div class="hero-art" aria-label="बांसुरी बजाते श्री कृष्ण का 3D चित्र">
     <div class="hero-glow"></div>
     <div class="hero-moon"></div>
-    <div class="hero-temple temple-one"></div>
-    <div class="hero-temple temple-two"></div>
+    <div class="temple-scene" aria-hidden="true">
+     <div class="hero-temple temple-back temple-one">
+      <span class="temple-spire"></span><span class="temple-roof"></span><span class="temple-body"></span><span class="temple-door"></span><span class="temple-steps"></span>
+     </div>
+     <div class="hero-temple temple-main">
+      <span class="temple-finial"></span><span class="temple-spire"></span><span class="temple-roof roof-upper"></span><span class="temple-roof roof-lower"></span><span class="temple-body"></span><span class="temple-pillars"></span><span class="temple-door"></span><span class="temple-steps"></span>
+     </div>
+     <div class="hero-temple temple-back temple-two">
+      <span class="temple-spire"></span><span class="temple-roof"></span><span class="temple-body"></span><span class="temple-door"></span><span class="temple-steps"></span>
+     </div>
+    </div>
     <div class="hero-water"></div>
     <div class="hero-lotus lotus-one">🪷</div>
     <div class="hero-lotus lotus-two">🪷</div>
@@ -204,9 +264,9 @@ function home(){
    </div>
   </header>
   <section class="home-menu" aria-label="Choose your path">
-   <div class="section-heading"><span></span><h2>अपनी राह चुनें</h2><span></span></div>
+   <div class="section-heading"><span></span><h2>${L("अपनी राह चुनें","Choose your path")}</h2><span></span></div>
    <div class="choice-grid" id="choiceGrid"></div>
-   <div class="section-heading explore-heading"><span></span><h2>और अनुभव करें</h2><span></span></div>
+   <div class="section-heading explore-heading"><span></span><h2>${L("और अनुभव करें","Explore more")}</h2><span></span></div>
    <div class="explore-grid" id="exploreGrid"></div>
    <footer class="home-tools" id="homeTools"></footer>
   </section>`;
@@ -214,18 +274,18 @@ function home(){
  const addChoice=(key,title,sub,emoji,cls)=>{
   const b=document.createElement('button');b.className='choice-card '+cls;
   b.innerHTML=`<span class="choice-emoji" aria-hidden="true">${emoji}</span><span class="choice-copy"><strong>${title}</strong><small>${sub}</small></span><span class="choice-arrow" aria-hidden="true">→</span>`;
-  b.onclick=()=>start(key,G[key]);choices.append(b);
+  b.onclick=()=>chooseMorPankh(key);choices.append(b);
  };
- addChoice('kid','बच्चों के लिए','खेलते-खेलते सीखें','🌱','kid-choice');
- addChoice('big','बड़ों के लिए','जीवन पर विचार करें','📖','adult-choice');
+ addChoice('kid',L('बच्चों के लिए','For children'),L('खेलते-खेलते सीखें','Learn through play'),'🌱','kid-choice');
+ addChoice('big',L('बड़ों के लिए','For adults'),L('जीवन पर विचार करें','Reflect on life'),'📖','adult-choice');
  const explore=m.querySelector('#exploreGrid');
  const addExplore=(label,emoji,fn)=>{const b=document.createElement('button');b.className='explore-card';b.innerHTML=`<span aria-hidden="true">${emoji}</span><strong>${label}</strong><span class="explore-arrow">↗</span>`;b.onclick=fn;explore.append(b)};
- addExplore('दीया नाव','🪔',boat);
- addExplore('गोवर्धन लीला','⛰️',()=>{age='big';q=G.big.slice(0,3);done=[0,1,2];pos={x:50,y:88};leela()});
+ addExplore(L('दीया नाव','Diya boat'),'🪔',boat);
+ addExplore(L('गोवर्धन लीला','Govardhan Leela'),'⛰️',()=>{age='big';q=G.big.slice(0,3);done=[0,1,2];pos={x:50,y:88};leela()});
  const tools=m.querySelector('#homeTools');
- const language=document.createElement('button');language.className='tool-button';language.textContent=lang=='en'?'🌐 हिन्दी में खेलें':'🌐 Play in English';
- language.onclick=()=>{lang=lang=='en'?'hi':'en';try{localStorage.lang=lang}catch(e){}home()};tools.append(language);
- if(document.documentElement.requestFullscreen){const full=document.createElement('button');full.className='tool-button';full.textContent='⛶ पूरी स्क्रीन';full.onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};tools.append(full)}
+ const language=document.createElement('button');language.className='tool-button';language.textContent=lang=='en'?'🌐 Switch to Hindi':'🌐 Play in English';
+ language.onclick=()=>{lang=lang=='en'?'hi':'en';document.documentElement.lang=lang;try{localStorage.lang=lang}catch(e){}home()};tools.append(language);
+ if(document.documentElement.requestFullscreen){const full=document.createElement('button');full.className='tool-button';full.textContent=L('⛶ पूरी स्क्रीन','⛶ Full screen');full.onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};tools.append(full)}
  const art=m.querySelector('.hero-krishna');
  if(typeof THREE!=='undefined')kanha(art);
 }
@@ -233,7 +293,32 @@ const SPOT=[[18,45],[82,44],[20,85],[80,84]],COL=['#e0524d','#3b7dd8','#9b4fc4',
 let pos,target,keys={},done,raf,H,lotus=0;
 try{lotus=+localStorage.lotus||0}catch(e){}
 const deck={kid:[],big:[]};
-function start(a,list){if(deck[a].length<4)deck[a]=shuffle(list);list=deck[a].splice(0,4);if(music)ac();age=a;q=[...list];done=[];skip=-1;yaw=Math.PI;pos={x:50,y:88};village()}
+let morPankhEnabled=false;
+function chooseMorPankh(a){
+ const overlay=document.createElement('div');
+ overlay.className='pankh-overlay';
+ overlay.innerHTML=`<section class="pankh-dialog" role="dialog" aria-modal="true" aria-labelledby="pankhTitle">
+  <div class="pankh-icon" aria-hidden="true">🦚</div>
+  <h2 id="pankhTitle">${L("मोर पंख खोजने का खेल?","Would you like to play the peacock-feather game?")}</h2>
+  <p>${L("गाँव में छिपे हुए मोर पंख खोजें और हर पंख के साथ गीता का एक श्लोक जानें। क्या आप यह छोटा खेल भी खेलना चाहेंगे?","Find hidden peacock feathers around the village and discover a Gita verse with each one. Would you like to play this mini-game too?")}</p>
+  <button type="button" class="pankh-yes">${L("हाँ, मोर पंख खोजना है","Yes, let me find feathers")}</button>
+  <button type="button" class="pankh-no">${L("नहीं, सीधे गीता की यात्रा शुरू करें","No, start the Gita journey")}</button>
+ </section>`;
+ m.append(overlay);
+ overlay.querySelector('.pankh-yes').onclick=()=>{overlay.remove();start(a,G[a],true)};
+ overlay.querySelector('.pankh-no').onclick=()=>{overlay.remove();start(a,G[a],false)};
+ overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});
+ overlay.querySelector('.pankh-yes').focus();
+}
+function start(a,list,playMorPankh=false){
+ if(deck[a].length<4)deck[a]=shuffle(list);
+ list=deck[a].splice(0,4);
+ if(music)ac();
+ age=a;q=[...list];done=[];skip=-1;yaw=Math.PI;pos={x:50,y:88};
+ morPankhEnabled=!!playMorPankh;
+ if(morPankhEnabled)hide();else feathers=[];
+ village();
+}
 const NAMES={kid:['सुदामा','श्रीदामा','सुबल','मधुमंगल'],big:['अर्जुन','उद्धव','द्रौपदी','सुदामा']};
 let R,S3,cam,me,folk,ducks,clouds,cows,play,ball2,yarm,T=0,view=0,yaw=Math.PI,skip=-1;
 const wx=x=>(x-50)*.4,wz=y=>(y-60)*.4;
@@ -334,7 +419,7 @@ function talk(p){
 function village(){
  back(home);cancelAnimationFrame(raf);target=null;keys={};closeChat();
  if(done.length==q.length)return leela();
- m.innerHTML=`<p>🪷 ${lotus} · मित्र ${done.length}/${q.length} · 🦚 <span id="fc">0</span>/10</p><div class="world"></div><div class="pad"></div>`;
+ m.innerHTML=`<p>🪷 ${lotus} · मित्र ${done.length}/${q.length}${morPankhEnabled?' · 🦚 <span id="fc">0</span>/10':''}</p><div class="world"></div><div class="pad"></div>`;
  const w=m.querySelector('.world');
  try{if(!R){R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2))}}catch(e){w.textContent='3D दृश्य इस फ़ोन पर नहीं खुल पाया।';return}
  w.append(R.domElement);R.setSize(w.clientWidth,w.clientHeight);
@@ -374,13 +459,13 @@ function move(){
  else if(view==2){cam.position.set(px,42,pz+14);cam.lookAt(px,0,pz-1)}
  else{cam.position.set(px,6,pz+9);cam.lookAt(px,1.2,pz-4)}
  if(chat){const cx=wx(chat.x),cz=wz(chat.y)-(chat.n==='यशोदा मैया'?1.6:0);cam.position.set(cx,2.5,cz+7);cam.lookAt(cx,1,cz)}
- fm.forEach((g,n)=>{g.rotation.y=Math.sin(T+n)*.6;g.visible=!feathers[n].got});
+ if(morPankhEnabled)fm.forEach((g,n)=>{g.rotation.y=Math.sin(T+n)*.6;g.visible=!feathers[n].got});
  if(game){const f=((T-game.t0)/4)%1,k=1-Math.abs(f*2-1),bx=wx(62),bz=wz(90);ball2.position.set(bx,1+Math.sin(k*3.14)*1.5,bz+1.5-k*3);cam.position.set(bx+7,4,bz);cam.lookAt(bx,1,bz)}
  me.visible=me.visible||!!game;if(game)me.position.set(wx(62),0,wz(90)-1.5);
  R.render(S3,cam);
  const near=TALK.find(p=>Math.hypot(p.x-pos.x,p.y-pos.y)<10),tk=m.querySelector('#tk');
  tk.hidden=!near||!!chat;if(near){tk.textContent='💬 '+near.n+' से बात करें';tk.onclick=()=>talk(near)}
- if(!chat){const f=feathers.find(z=>!z.got&&Math.hypot(z.x-pos.x,z.y-pos.y)<5);if(f)open1(f)}
+ if(morPankhEnabled&&!chat){const f=feathers.find(z=>!z.got&&Math.hypot(z.x-pos.x,z.y-pos.y)<5);if(f)open1(f)}
  const cn=m.querySelector('#fc');if(cn)cn.textContent=feathers.filter(z=>z.got).length;
  for(let n=0;n<q.length&&!chat;n++){if(done.includes(n))continue;const d=Math.hypot(SPOT[n][0]-pos.x,SPOT[n][1]-pos.y);folk[n].arm.rotation.z=d<30?2.4+Math.sin(T*5)*.4:0;if(skip==n&&d>10)skip=-1;if(d<6&&skip!=n){i=n;skip=n;return ask()}}
  raf=requestAnimationFrame(move);
