@@ -59,6 +59,83 @@ main:has(.world)>p{margin:.1rem 0;text-align:center}
 #chat{position:absolute;left:0;right:0;bottom:0;max-height:55%;overflow:auto;padding:.4rem .6rem;background:#fff6e0ee;color:#2b2350;font-size:.85em}#chat p{margin:.2rem}#chat button{margin:.25rem 0;padding:.35rem;background:#fff;color:#2b2350}
 .pad button{font-size:.8em}
 #vw,#mu,#fb{display:inline-block;width:33.33%;font-size:.7em;padding:.4rem .1rem;vertical-align:top}
+
+/* ── Responsive 3D home screen ───────────────────────────────────── */
+main.home-screen{width:min(100%,68rem);max-width:68rem;padding:clamp(1rem,3vw,2.2rem);box-sizing:border-box}
+.home-screen .home-header{position:relative;display:grid;grid-template-columns:minmax(15rem,.85fr) minmax(19rem,1.15fr);align-items:center;min-height:clamp(18rem,37vw,27rem);overflow:hidden;border:1px solid #8f7bd0;border-radius:2rem;padding:clamp(1.2rem,4vw,3rem);background:radial-gradient(ellipse at 72% 45%,#56418d 0%,#302657 38%,#1b1737 78%);box-shadow:0 24px 55px #08051866,inset 0 1px #ffffff22;isolation:isolate}
+.home-screen .home-header:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.3;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:31px 31px;mask-image:linear-gradient(110deg,transparent,#000)}
+.home-screen .hero-copy{position:relative;z-index:4;max-width:28rem}
+.home-screen .eyebrow{display:inline-flex;align-items:center;gap:.4rem;color:#f6d99a;background:#ffffff12;border:1px solid #f5d89a55;border-radius:99px;padding:.35rem .8rem;font-size:.78rem;letter-spacing:.04em}
+.home-screen .hero-copy h1{font-family:Georgia,"Noto Serif Devanagari",serif;font-size:clamp(2.4rem,5.2vw,4.5rem);line-height:1.18;margin:.8rem 0 .55rem;color:#f6d99a;text-shadow:0 3px 0 #80552c,0 8px 25px #f2b95b55;letter-spacing:-.03em}
+.home-screen .hero-copy p{margin:.4rem 0;color:#f4efff;font-size:clamp(1rem,1.6vw,1.3rem);line-height:1.65;max-width:25rem}
+.home-screen .hero-note{display:block;margin-top:1.2rem;color:#c7b9ef;font-size:.75rem;letter-spacing:.13em;text-transform:uppercase}
+.home-screen .hero-art{position:relative;justify-self:stretch;align-self:stretch;min-height:17rem;perspective:900px;transform-style:preserve-3d}
+.home-screen .hero-glow{position:absolute;width:70%;aspect-ratio:1;left:15%;top:5%;border-radius:50%;background:radial-gradient(circle,#ffe9b5a8 0%,#e7a5ed3d 38%,transparent 70%);filter:blur(8px)}
+.home-screen .hero-moon{position:absolute;width:5.5rem;height:5.5rem;right:12%;top:5%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6d9,#e6b6ff 65%,#9865d6);box-shadow:0 0 45px #e7b7ff99}
+.home-screen .hero-temple{position:absolute;bottom:25%;height:27%;width:30%;opacity:.62;background:linear-gradient(90deg,#241c46,#59427d,#241c46);filter:drop-shadow(0 8px 10px #09071988)}
+.home-screen .hero-temple:before{content:"";position:absolute;left:12%;right:12%;top:-30%;height:35%;background:#b99acb;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.home-screen .hero-temple:after{content:"";position:absolute;left:42%;top:28%;width:16%;height:72%;background:#17132e;border-radius:50% 50% 0 0}
+.home-screen .temple-one{left:1%;transform:scale(.8)}.home-screen .temple-two{right:0;transform:scale(.65);bottom:29%}
+.home-screen .hero-water{position:absolute;bottom:8%;left:-5%;right:-5%;height:22%;border-radius:50%;background:repeating-linear-gradient(174deg,#a77acb22 0 2px,transparent 3px 13px),linear-gradient(180deg,#6d579d,#29234e);transform:rotate(-3deg);box-shadow:0 -8px 24px #b18ee833}
+.home-screen .hero-platform{position:absolute;z-index:1;bottom:10%;left:28%;width:48%;height:12%;border-radius:50%;background:linear-gradient(180deg,#f6d18b,#9b613c 50%,#382447 100%);box-shadow:0 14px 22px #09071999;transform:rotateX(62deg)}
+.home-screen .hero-krishna{position:absolute;z-index:3;left:24%;right:22%;top:1%;bottom:9%;filter:drop-shadow(0 18px 18px #09071999);transform:translateZ(45px)}
+.home-screen .hero-krishna canvas{display:block;width:100%;height:100%}
+.home-screen .hero-lotus{position:absolute;z-index:4;font-size:clamp(1.5rem,3vw,2.5rem);filter:drop-shadow(0 5px 8px #f28acb88);animation:heroFloat 4s ease-in-out infinite}
+.home-screen .lotus-one{left:8%;bottom:19%}.home-screen .lotus-two{right:7%;bottom:15%;animation-delay:-2s}
+.home-screen .hero-peacock{position:absolute;z-index:4;right:4%;top:36%;font-size:2rem;filter:drop-shadow(0 4px 7px #0008);transform:rotate(12deg)}
+.home-screen .hero-star{position:absolute;color:#ffe5a8;text-shadow:0 0 14px #fff;animation:heroTwinkle 2.8s ease-in-out infinite}
+.home-screen .star-one{left:12%;top:12%}.home-screen .star-two{right:16%;top:18%;animation-delay:-1s}.home-screen .star-three{left:49%;bottom:7%;animation-delay:-1.8s}
+@keyframes heroFloat{50%{transform:translateY(-9px) rotate(5deg)}}@keyframes heroTwinkle{50%{opacity:.35;transform:scale(.7)}}
+.home-screen .home-menu{padding:clamp(1.3rem,3vw,2.2rem) 0 .4rem}
+.home-screen .section-heading{display:flex;align-items:center;justify-content:center;gap:1rem;margin:1rem 0 1.15rem}
+.home-screen .section-heading span{height:1px;max-width:6rem;flex:1;background:linear-gradient(90deg,transparent,#a68ce7)}
+.home-screen .section-heading span:last-child{transform:rotate(180deg)}
+.home-screen .section-heading h2{margin:0;color:var(--ink);font-family:Georgia,"Noto Serif Devanagari",serif;font-size:clamp(1.05rem,2vw,1.35rem);white-space:nowrap}
+.home-screen .choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.home-screen .choice-card{position:relative;display:flex;align-items:center;gap:1rem;min-height:7.2rem;margin:0;padding:1.15rem 1.2rem;text-align:left;border:1px solid #a68ce7;border-radius:1.25rem;background:linear-gradient(135deg,#332957,#252044);color:#f7f2ff;box-shadow:0 10px 24px #08051833;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.home-screen .choice-card:hover{transform:translateY(-4px);border-color:#e8d4a0;box-shadow:0 16px 30px #08051855}
+.home-screen .kid-choice{background:linear-gradient(120deg,#f9e6bc,#e8c78f);color:#35254b;border-color:#f5d89a}
+.home-screen .adult-choice{background:linear-gradient(120deg,#46366c,#292247);color:#f7f2ff}
+.home-screen .choice-emoji{display:grid;place-items:center;flex:0 0 3.3rem;width:3.3rem;height:3.3rem;border-radius:1rem;background:#ffffff55;font-size:2rem;box-shadow:inset 0 2px 5px #ffffff66,0 5px 12px #160e3022}
+.home-screen .choice-copy{display:grid;gap:.18rem;min-width:0;flex:1}
+.home-screen .choice-copy strong{font-size:1.13rem;line-height:1.35}
+.home-screen .choice-copy small{font-size:.8rem;opacity:.78;line-height:1.4}
+.home-screen .choice-arrow{display:grid;place-items:center;flex:0 0 2rem;width:2rem;height:2rem;border-radius:50%;background:#ffffff33;font-size:1.2rem}
+.home-screen .explore-heading{margin-top:2rem}
+.home-screen .explore-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.home-screen .explore-card{display:flex;align-items:center;gap:.65rem;margin:0;padding:.85rem 1rem;border:1px solid #8c78c8;border-radius:1rem;background:var(--card);color:var(--ink);font-size:.9rem;text-align:left;box-shadow:0 5px 15px #08051816}
+.home-screen .explore-card>span:first-child{font-size:1.5rem}.home-screen .explore-card strong{flex:1}.home-screen .explore-arrow{opacity:.65}
+.home-screen .home-tools{display:flex;justify-content:center;align-items:center;gap:.6rem;margin:1.35rem auto .2rem}
+.home-screen .tool-button{width:auto;margin:0;padding:.55rem .9rem;border:1px solid transparent;border-radius:99px;background:transparent;color:var(--ink);font-size:.78rem;opacity:.8}
+.home-screen .tool-button:hover{background:#8f7bd022;opacity:1}
+.home-screen button:focus-visible{outline:3px solid #f2c66d;outline-offset:3px}
+@media(max-width:680px){
+ main.home-screen{padding:max(.7rem,env(safe-area-inset-top)) .85rem max(1rem,env(safe-area-inset-bottom))}
+ .home-screen .home-header{grid-template-columns:1fr;gap:.15rem;min-height:0;padding:1.25rem 1.1rem .65rem;border-radius:1.45rem;text-align:center}
+ .home-screen .hero-copy{max-width:none}.home-screen .eyebrow{font-size:.68rem}
+ .home-screen .hero-copy h1{font-size:clamp(2.35rem,10vw,3.35rem);margin:.55rem 0 .3rem}
+ .home-screen .hero-copy p{font-size:.95rem;margin:.2rem auto;max-width:24rem}
+ .home-screen .hero-note{margin-top:.55rem;font-size:.62rem}
+ .home-screen .hero-art{width:100%;height:clamp(12rem,48vw,17rem);min-height:12rem;margin-top:-.25rem}
+ .home-screen .hero-moon{width:3.8rem;height:3.8rem;right:12%;top:4%}
+ .home-screen .hero-krishna{left:26%;right:26%;top:0;bottom:8%}
+ .home-screen .hero-platform{left:26%;width:48%;bottom:10%}
+ .home-screen .hero-peacock{font-size:1.5rem;right:8%;top:35%}
+ .home-screen .hero-lotus{font-size:1.6rem}
+ .home-screen .choice-grid{grid-template-columns:1fr;gap:.7rem}
+ .home-screen .choice-card{min-height:5.6rem;padding:.8rem 1rem;border-radius:1.05rem}
+ .home-screen .choice-emoji{width:2.8rem;height:2.8rem;flex-basis:2.8rem;font-size:1.65rem}
+ .home-screen .choice-copy strong{font-size:1.02rem}.home-screen .choice-copy small{font-size:.76rem}
+ .home-screen .explore-heading{margin-top:1.5rem}
+ .home-screen .explore-grid{grid-template-columns:1fr 1fr;gap:.6rem}
+ .home-screen .explore-card{justify-content:center;flex-wrap:wrap;gap:.35rem;padding:.75rem .45rem;font-size:.78rem}
+ .home-screen .explore-card>span:first-child{font-size:1.3rem}
+ .home-screen .home-tools{margin-top:1rem;gap:.2rem;flex-wrap:wrap}
+ .home-screen .tool-button{font-size:.72rem;padding:.5rem .65rem}
+}
+@media(max-width:360px){.home-screen .explore-grid{grid-template-columns:1fr}.home-screen .hero-art{height:11.5rem;min-height:11.5rem}}
+@media(prefers-reduced-motion:reduce){.home-screen .hero-lotus,.home-screen .hero-star{animation:none!important}.home-screen .choice-card{transition:none}}
+
 </style>
 </head>
 <body><button id="bk" hidden>← वापस</button><main id="m"></main>
@@ -101,13 +178,56 @@ function btn(t,f,c){const b=document.createElement('button');b.textContent=t;b.c
 const bk=document.getElementById('bk');
 function back(f){stopFlute();bk.hidden=!f;bk.onclick=()=>{cancelAnimationFrame(raf);try{speechSynthesis.cancel()}catch(e){}f()}}
 onerror=msg=>{const p=document.createElement('p');p.textContent='कुछ गड़बड़ हुई: '+msg;m.prepend(p)};
-function home(){back(null);
- m.innerHTML='<h1>गीता की राह</h1><p>कोई उत्तर गलत नहीं। सोचिए, चुनिए और समझिए।</p><div class="scene"><span>🚶</span><span>🪷</span></div>';
- [['kid','बच्चों के लिए'],['big','बड़ों के लिए']].forEach(([k,n])=>btn(n,()=>start(k,G[k])));
- btn('🪔 दीया नाव',boat);
- btn(lang=='en'?'हिन्दी में खेलें':'Play in English',()=>{lang=lang=='en'?'hi':'en';try{localStorage.lang=lang}catch(e){}home()});
- btn('⛰️ गोवर्धन लीला देखें',()=>{age='big';q=G.big.slice(0,3);done=[0,1,2];pos={x:50,y:88};leela()});
- if(document.documentElement.requestFullscreen)btn('⛶ पूरी स्क्रीन',()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})});
+function home(){
+ back(null);
+ m.className='home-screen';
+ m.innerHTML=`
+  <header class="home-header">
+   <div class="hero-copy">
+    <span class="eyebrow">🪷 जीवन से जुड़ी गीता की सीख</span>
+    <h1>गीता की राह</h1>
+    <p>कोई उत्तर गलत नहीं। सोचिए, चुनिए और समझिए।</p>
+    <span class="hero-note">A journey from questions to wisdom</span>
+   </div>
+   <div class="hero-art" aria-label="बांसुरी बजाते श्री कृष्ण का 3D चित्र">
+    <div class="hero-glow"></div>
+    <div class="hero-moon"></div>
+    <div class="hero-temple temple-one"></div>
+    <div class="hero-temple temple-two"></div>
+    <div class="hero-water"></div>
+    <div class="hero-lotus lotus-one">🪷</div>
+    <div class="hero-lotus lotus-two">🪷</div>
+    <div class="hero-peacock">🦚</div>
+    <div class="hero-krishna" role="img" aria-label="3D श्री कृष्ण"></div>
+    <div class="hero-platform"></div>
+    <span class="hero-star star-one">✦</span><span class="hero-star star-two">✧</span><span class="hero-star star-three">✦</span>
+   </div>
+  </header>
+  <section class="home-menu" aria-label="Choose your path">
+   <div class="section-heading"><span></span><h2>अपनी राह चुनें</h2><span></span></div>
+   <div class="choice-grid" id="choiceGrid"></div>
+   <div class="section-heading explore-heading"><span></span><h2>और अनुभव करें</h2><span></span></div>
+   <div class="explore-grid" id="exploreGrid"></div>
+   <footer class="home-tools" id="homeTools"></footer>
+  </section>`;
+ const choices=m.querySelector('#choiceGrid');
+ const addChoice=(key,title,sub,emoji,cls)=>{
+  const b=document.createElement('button');b.className='choice-card '+cls;
+  b.innerHTML=`<span class="choice-emoji" aria-hidden="true">${emoji}</span><span class="choice-copy"><strong>${title}</strong><small>${sub}</small></span><span class="choice-arrow" aria-hidden="true">→</span>`;
+  b.onclick=()=>start(key,G[key]);choices.append(b);
+ };
+ addChoice('kid','बच्चों के लिए','खेलते-खेलते सीखें','🌱','kid-choice');
+ addChoice('big','बड़ों के लिए','जीवन पर विचार करें','📖','adult-choice');
+ const explore=m.querySelector('#exploreGrid');
+ const addExplore=(label,emoji,fn)=>{const b=document.createElement('button');b.className='explore-card';b.innerHTML=`<span aria-hidden="true">${emoji}</span><strong>${label}</strong><span class="explore-arrow">↗</span>`;b.onclick=fn;explore.append(b)};
+ addExplore('दीया नाव','🪔',boat);
+ addExplore('गोवर्धन लीला','⛰️',()=>{age='big';q=G.big.slice(0,3);done=[0,1,2];pos={x:50,y:88};leela()});
+ const tools=m.querySelector('#homeTools');
+ const language=document.createElement('button');language.className='tool-button';language.textContent=lang=='en'?'🌐 हिन्दी में खेलें':'🌐 Play in English';
+ language.onclick=()=>{lang=lang=='en'?'hi':'en';try{localStorage.lang=lang}catch(e){}home()};tools.append(language);
+ if(document.documentElement.requestFullscreen){const full=document.createElement('button');full.className='tool-button';full.textContent='⛶ पूरी स्क्रीन';full.onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};tools.append(full)}
+ const art=m.querySelector('.hero-krishna');
+ if(typeof THREE!=='undefined')kanha(art);
 }
 const SPOT=[[18,45],[82,44],[20,85],[80,84]],COL=['#e0524d','#3b7dd8','#9b4fc4','#e08a1e'];
 let pos,target,keys={},done,raf,H,lotus=0;
